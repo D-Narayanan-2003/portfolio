@@ -1,6 +1,8 @@
 # Ignore everything at the root except the static site itself
 /*
 !.gitignore
+!LICENSE
+!README.md
 !index.html
 !css/
 !js/

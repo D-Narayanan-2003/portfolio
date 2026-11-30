@@ -110,6 +110,9 @@
           poster="assets/hero/spider_lily_poster.jpg"
           width="1920"
           height="1080"
+          controlsList="nodownload noremoteplayback"
+          disablePictureInPicture
+          draggable="false"
           aria-hidden="true"
           tabindex="-1"
         >
@@ -269,7 +272,10 @@
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <span>© Narayanan D · Melbourne</span>
+      <div class="site-footer__legal">
+        <span>© Narayanan D · Melbourne</span>
+        <span class="site-footer__rights">© 2026 Narayanan Dorairaj. All rights reserved.</span>
+      </div>
       <a class="site-footer__top" href="#hero">Back to Prologue ↑</a>
     </div>
   </footer>
@@ -278,7 +284,15 @@
   <div class="film-modal" id="film-modal" role="dialog" aria-modal="true" aria-label="Full sequence" hidden>
     <button type="button" class="film-modal__close" id="film-modal-close" aria-label="Close">×</button>
     <div class="film-modal__stage" id="film-modal-stage">
-      <video class="film-modal__video" id="film-modal-video" controls playsinline></video>
+      <video
+        class="film-modal__video"
+        id="film-modal-video"
+        controls
+        playsinline
+        controlsList="nodownload noremoteplayback"
+        disablePictureInPicture
+        draggable="false"
+      ></video>
     </div>
   </div>
 
@@ -287,7 +301,7 @@
     <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close">×</button>
     <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">←</button>
     <div class="lightbox__stage" id="lightbox-stage">
-      <img class="lightbox__img" id="lightbox-img" alt="">
+      <img class="lightbox__img" id="lightbox-img" alt="" draggable="false">
     </div>
     <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">→</button>
   </div>

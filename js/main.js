@@ -229,6 +229,8 @@ import { PROJECTS } from './projects.js';
         posterImg.alt = '';
         posterImg.width = Number(mediaCfg.posterWidth) || 1920;
         posterImg.height = Number(mediaCfg.posterHeight) || 1080;
+        posterImg.draggable = false;
+        posterImg.setAttribute('draggable', 'false');
         posterImg.decoding = 'async';
         posterImg.addEventListener('load', () => {
           posterImg.classList.add('is-loaded');
@@ -247,8 +249,13 @@ import { PROJECTS } from './projects.js';
         video.loop = true;
         video.playsInline = true;
         video.preload = 'metadata';
+        video.disablePictureInPicture = true;
+        video.draggable = false;
         video.setAttribute('muted', '');
         video.setAttribute('playsinline', '');
+        video.setAttribute('controlsList', 'nodownload noremoteplayback');
+        video.setAttribute('disablePictureInPicture', '');
+        video.setAttribute('draggable', 'false');
         video.setAttribute('aria-hidden', 'true');
         video.tabIndex = -1;
 
@@ -296,6 +303,8 @@ import { PROJECTS } from './projects.js';
         const img = document.createElement('img');
         img.className = 'film-slide__img';
         img.alt = `${project.title} frame ${idx + 1}`;
+        img.draggable = false;
+        img.setAttribute('draggable', 'false');
         img.decoding = 'async';
 
         img.addEventListener('load', () => {
@@ -499,9 +508,10 @@ import { PROJECTS } from './projects.js';
                       class="chapter-gallery__item${isWide ? ' chapter-gallery__item--wide' : ''}"
                       data-lightbox-project="${index}"
                       data-lightbox-index="${gIdx}"
+                      draggable="false"
                       aria-label="${escapeHtml(btnLabel)}"
                     >
-                      <img class="chapter-gallery__img" src="${escapeHtml(itemSrc)}"${sizeAttrs} alt="${escapeHtml(itemAlt)}" loading="lazy" decoding="async">
+                      <img class="chapter-gallery__img" src="${escapeHtml(itemSrc)}"${sizeAttrs} alt="${escapeHtml(itemAlt)}" draggable="false" loading="lazy" decoding="async">
                     </button>
                   `;
                 })
@@ -1428,6 +1438,66 @@ import { PROJECTS } from './projects.js';
     if (event.key === 'Escape' && filmModal && !filmModal.hidden) {
       event.preventDefault();
       closeFilmModal();
+    }
+  });
+
+  /* =========================================================================
+     8. MEDIA DETERRENTS (Block contextmenu & dragstart on images/posters/videos
+        only; keep normal right-click behaviour on text and links)
+     ========================================================================= */
+  const PROTECTED_MEDIA_SELECTOR =
+    'video, .chapter-gallery__item, .chapter-gallery__img, .lightbox__img, .film-stage__poster, .film-stage__video, .film-slide__img';
+  const TEXT_OR_LINK_SELECTOR =
+    'a, button:not(.chapter-gallery__item), p, h1, h2, h3, dt, dd, li, span, figcaption';
+
+  function isPointOverVisibleMediaSurface(x, y) {
+    const heroMedia = document.querySelector('.hero__media');
+    if (heroMedia) {
+      const hr = heroMedia.getBoundingClientRect();
+      if (x >= hr.left && x <= hr.right && y >= hr.top && y <= hr.bottom) {
+        return true;
+      }
+    }
+
+    for (let i = 0; i < chapterControllers.length; i++) {
+      const fs = chapterControllers[i].filmStage;
+      if (!fs) continue;
+      const cs = window.getComputedStyle(fs);
+      if (cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.1) continue;
+      const fr = fs.getBoundingClientRect();
+      if (x >= fr.left && x <= fr.right && y >= fr.top && y <= fr.bottom) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  document.addEventListener('contextmenu', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    // Direct hit on gallery button/img, lightbox img, or interactive video
+    if (target.closest(PROTECTED_MEDIA_SELECTOR)) {
+      event.preventDefault();
+      return;
+    }
+
+    // Never block right-click on text or links
+    if (target.closest(TEXT_OR_LINK_SELECTOR)) {
+      return;
+    }
+
+    // Block right-click over pointer-events:none background/episode video regions
+    if (isPointOverVisibleMediaSurface(event.clientX, event.clientY)) {
+      event.preventDefault();
+    }
+  });
+
+  document.addEventListener('dragstart', (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest(PROTECTED_MEDIA_SELECTOR)) {
+      event.preventDefault();
     }
   });
 
