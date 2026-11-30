@@ -8,6 +8,7 @@
 
 # Never commit source/project working files or OS/editor clutter anywhere
 *.pdf
+!assets/Narayanan_Dorairaj_Resume.pdf
 *.blend
 *.blend1
 *.psd

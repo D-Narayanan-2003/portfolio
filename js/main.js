@@ -1,5 +1,5 @@
 /**
- * Narayanan D — Design Portfolio
+ * Narayanan D | Design Portfolio
  * Vanilla ES Module + GSAP 3.12.5 / ScrollTrigger controller:
  *   1. Accessible mobile navigation toggle & Hero video reduced-motion sync
  *   2. Renders all chapters dynamically from ./projects.js
@@ -996,7 +996,7 @@ import { PROJECTS } from './projects.js';
       const hudProgress = pinEl.querySelector('.episode-hud__progress');
       const detailsInfo = section.querySelector('.chapter-details__info');
 
-      // Initial states — inactive stages start with visibility: hidden
+      // Initial states: inactive stages start with visibility: hidden
       gsap.set(pinEl, { visibility: 'hidden' });
       if (detailsStage) gsap.set(detailsStage, { visibility: 'hidden' });
       gsap.set(kanjiBoxes, { opacity: 0 });
@@ -1019,7 +1019,7 @@ import { PROJECTS } from './projects.js';
       /* ---------------------------------------------------------------------
          TITLE CARD VIEWPORT ENTRANCE (Timed trigger on viewport entry)
          Fades the intact 4-sided 1.5px box border in FULLY (0.00 -> 0.24s)
-         BEFORE the characters reveal top-to-bottom — never partly drawn.
+         BEFORE the characters reveal top-to-bottom, never partly drawn.
          --------------------------------------------------------------------- */
       const entranceTl = gsap.timeline({
         scrollTrigger: {

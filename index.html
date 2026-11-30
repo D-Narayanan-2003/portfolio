@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Narayanan D — Motion, 3D and the stories between them. Master of Design at Monash University, Melbourne.">
+  <meta name="description" content="Portfolio of Narayanan D | Motion, 3D and the stories between them. Master of Design at Monash University, Melbourne.">
   <meta name="theme-color" content="#000000">
-  <title>Narayanan D — Motion, 3D &amp; Story</title>
+  <title>Narayanan D | Motion, 3D &amp; Story</title>
 
   <!-- Flag JS availability immediately so reduced-motion / no-JS fallbacks stay clean -->
   <script>document.documentElement.classList.add('js');</script>
@@ -84,7 +84,7 @@
 
       <ul class="site-nav__list" id="nav-menu">
         <li><a class="site-nav__link" href="#chapter-01">Work</a></li>
-        <li><a class="site-nav__link" href="#lab">Lab</a></li>
+        <li hidden><a class="site-nav__link" href="#lab">Lab</a></li>
         <li><a class="site-nav__link" href="#about">About</a></li>
         <li><a class="site-nav__link" href="#contact">Contact</a></li>
       </ul>
@@ -93,7 +93,7 @@
 
   <main id="main-content">
     <!-- ===================================================================
-         HERO — Full viewport (100svh) — KEPT EXACTLY AS IS
+         HERO | Full viewport (100svh), KEPT EXACTLY AS IS
          Red spider lily video on right, literary noir typography on left
          =================================================================== -->
     <section class="hero" id="hero" aria-label="Introduction">
@@ -152,7 +152,7 @@
     </section>
 
     <!-- ===================================================================
-         SELECTED WORK — Rendered dynamically from /js/projects.js
+         SELECTED WORK | Rendered dynamically from /js/projects.js
          Each chapter is a 4-beat pinned sequence:
            Beat 1 (0–25%)  : Title card (ink wipe Kanji + 24px title rise)
            Beat 2 (25–45%) : Centre red-thread slice + Shoji split doors
@@ -162,51 +162,21 @@
     <div id="chapters-root" class="chapters-root"></div>
 
     <!-- ===================================================================
-         LAB — Side Stories (3-column 4:5 tile grid)
+         LAB | Side Stories (3-column 4:5 tile grid)
          =================================================================== -->
-    <section class="lab-section" id="lab" aria-labelledby="title-lab">
+    <section class="lab-section" id="lab" aria-labelledby="title-lab" hidden>
       <div class="spine-content">
         <header class="section-header">
           <p class="section-eyebrow">Side Stories</p>
           <h2 class="section-title section-title--64" id="title-lab">Side Stories</h2>
         </header>
 
-        <div class="lab-grid">
-          <figure class="lab-tile">
-            <div class="media-placeholder media-placeholder--4x5" role="img" aria-label="Lab study 01 placeholder">
-              <span class="media-placeholder__label">[4 : 5 Study · 01]</span>
-            </div>
-            <figcaption class="lab-tile__caption">
-              <span class="lab-tile__index">01</span>
-              <span class="lab-tile__name">[Study title]</span>
-            </figcaption>
-          </figure>
-
-          <figure class="lab-tile">
-            <div class="media-placeholder media-placeholder--4x5" role="img" aria-label="Lab study 02 placeholder">
-              <span class="media-placeholder__label">[4 : 5 Study · 02]</span>
-            </div>
-            <figcaption class="lab-tile__caption">
-              <span class="lab-tile__index">02</span>
-              <span class="lab-tile__name">[Study title]</span>
-            </figcaption>
-          </figure>
-
-          <figure class="lab-tile">
-            <div class="media-placeholder media-placeholder--4x5" role="img" aria-label="Lab study 03 placeholder">
-              <span class="media-placeholder__label">[4 : 5 Study · 03]</span>
-            </div>
-            <figcaption class="lab-tile__caption">
-              <span class="lab-tile__index">03</span>
-              <span class="lab-tile__name">[Study title]</span>
-            </figcaption>
-          </figure>
-        </div>
+        <div class="lab-grid"></div>
       </div>
     </section>
 
     <!-- ===================================================================
-         ABOUT — Two columns: left 18px bio, right grouped skills
+         ABOUT | Two columns: left 18px bio, right grouped skills
          =================================================================== -->
     <section class="about-section" id="about" aria-labelledby="title-about">
       <div class="spine-content">
@@ -217,23 +187,52 @@
 
         <div class="about-grid">
           <div class="about-bio">
-            <p class="about-bio__text">[Short bio]</p>
+            <p class="about-bio__text">I'm Nara, a designer from Chennai, now based in Melbourne. I studied computer science and AI, then worked across engineering, data and design: building Shopify apps and AI tools as a junior full-stack developer, training sentiment models in a data science lab, and designing dashboards as a design intern. Along the way I realised [WHY], so I'm now finishing a Master of Design at Monash University.</p>
+            <p class="about-bio__text">My work moves between three things: motion and 3D that tell a story, interfaces people already know how to use, and research that questions an idea before anyone builds it. Because I've written the code myself, I design with the technology instead of around it.</p>
+            <a
+              class="case-summary__link about-bio__resume"
+              href="assets/Narayanan_Dorairaj_Resume.pdf"
+              target="_blank"
+              rel="noopener"
+            >Download resume (PDF)</a>
           </div>
 
           <div class="about-skills" aria-label="Skills and disciplines">
             <div class="skill-group">
-              <h3 class="skill-group__label">[Discipline 01]</h3>
+              <h3 class="skill-group__label">Motion &amp; 3D</h3>
               <ul class="skill-group__list">
-                <li>[Skill / tool]</li>
-                <li>[Skill / tool]</li>
+                <li>After Effects</li>
+                <li>Blender</li>
+                <li>Spline</li>
               </ul>
             </div>
 
             <div class="skill-group">
-              <h3 class="skill-group__label">[Discipline 02]</h3>
+              <h3 class="skill-group__label">UX &amp; Research</h3>
               <ul class="skill-group__list">
-                <li>[Skill / tool]</li>
-                <li>[Skill / tool]</li>
+                <li>Figma</li>
+                <li>user interviews</li>
+                <li>prototyping</li>
+                <li>privacy analysis</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group__label">Brand &amp; Visual</h3>
+              <ul class="skill-group__list">
+                <li>Illustrator</li>
+                <li>Photoshop</li>
+                <li>InDesign</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group__label">Code &amp; AI</h3>
+              <ul class="skill-group__list">
+                <li>Python</li>
+                <li>Node.js</li>
+                <li>HTML/CSS</li>
+                <li>MCP</li>
               </ul>
             </div>
           </div>
@@ -242,7 +241,7 @@
     </section>
 
     <!-- ===================================================================
-         CONTACT — Final destination of the Red Thread
+         CONTACT | Final destination of the Red Thread
          Centred headline + single solid red button below.
          =================================================================== -->
     <section class="contact" id="contact" aria-labelledby="title-contact">
@@ -252,14 +251,18 @@
           <h2 class="contact__title" id="title-contact">The thread ends with you.</h2>
         </div>
 
-        <!-- Update href with your email address -->
         <a
           class="contact__cta"
-          href="mailto:hello@example.com"
+          href="mailto:dnarayanan.2003@gmail.com"
           data-thread-anchor="end"
         >
           Get in touch
         </a>
+
+        <div class="contact__links">
+          <a class="contact__link" href="https://github.com/Narayanan-D-2003" target="_blank" rel="noopener">GitHub</a>
+          <a class="contact__link" href="assets/Narayanan_Dorairaj_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
       </div>
     </section>
   </main>

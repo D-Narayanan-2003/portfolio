@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NARAYANAN D — DESIGN PORTFOLIO
+   NARAYANAN D | DESIGN PORTFOLIO
    Aesthetic: Japanese literary noir (pure #000000, bone, one centred thread)
    ========================================================================== */
 
@@ -427,7 +427,7 @@ button > * {
 }
 
 /* ==========================================================================
-   FOUR-BEAT PINNED CHAPTER SEQUENCE (z-index: 4 — ABOVE #thread-layer)
+   FOUR-BEAT PINNED CHAPTER SEQUENCE (z-index: 4, ABOVE #thread-layer)
    Transparent outer background lets .page-grid (z-index: 1) & #thread-layer
    (z-index: 2) show through empty space while media/text/cards sit above.
    ========================================================================== */
@@ -1299,7 +1299,11 @@ button > * {
   font-size: clamp(46px, 4.6vw, 64px);
 }
 
-/* Lab Section — Side Stories */
+/* Lab Section | Side Stories */
+.lab-section[hidden] {
+  display: none !important;
+}
+
 .lab-section {
   position: relative;
   width: 100%;
@@ -1344,7 +1348,7 @@ button > * {
   color: var(--ink);
 }
 
-/* About Section — Symmetric 2-column split across the 50% thread */
+/* About Section: Symmetric 2-column split across the 50% thread */
 .about-section {
   position: relative;
   width: 100%;
@@ -1378,6 +1382,11 @@ button > * {
   opacity: 0.88;
 }
 
+.about-bio__resume {
+  margin-top: 6px;
+  width: fit-content;
+}
+
 .about-skills {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1409,7 +1418,7 @@ button > * {
   color: var(--ink);
 }
 
-/* Contact Section — Thread stops 24px above "Epilogue", resumes 24px below
+/* Contact Section: Thread stops 24px above "Epilogue", resumes 24px below
    the headline, and ends at the top edge of .contact__cta */
 .contact {
   position: relative;
@@ -1487,6 +1496,36 @@ button > * {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
   box-shadow: 0 0 28px rgba(225, 18, 31, 0.42);
+}
+
+.contact__links {
+  position: relative;
+  z-index: 4;
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.contact__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 2px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  border-bottom: 1px solid rgba(239, 236, 230, 0.25);
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.contact__link:hover,
+.contact__link:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 /* Footer */
