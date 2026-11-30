@@ -1,0 +1,31 @@
+# Ignore everything at the root except the static site itself
+/*
+!.gitignore
+!index.html
+!css/
+!js/
+!assets/
+
+# Never commit source/project working files or OS/editor clutter anywhere
+*.pdf
+*.blend
+*.blend1
+*.psd
+*.ai
+*.indd
+*.aep
+*.prproj
+*.fig
+*.zip
+*.rar
+*.7z
+assets/**/entry.js
+assets/projects/ghost-wire/teaser.mp4
+assets/projects/ghost-wire/teaser.webm
+assets/projects/ghost-wire/poster.jpg
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+.vscode/
+.idea/

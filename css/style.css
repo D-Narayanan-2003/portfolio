@@ -1,0 +1,1903 @@
+/* ==========================================================================
+   NARAYANAN D — DESIGN PORTFOLIO
+   Aesthetic: Japanese literary noir (pure #000000, bone, one centred thread)
+   ========================================================================== */
+
+:root {
+  /* Seamless pure black across video and page + bone + single crimson red */
+  --bg: #000000;
+  --ink: #EFECE6;
+  --dim: #8F8A80;
+  --red: #E1121F;
+  --grid: rgba(255, 255, 255, 0.06);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-jp: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spatial rhythm (symmetric so centred elements lock onto left: 50%) */
+  --gutter: 8vw;
+  --grid-size: 56px;
+
+  /* Inline SVG fractal paper-grain texture for Shoji doors */
+  --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   Base & Reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Only real interactive elements receive pointer events; decorative child
+   spans pass hits directly to their parent button or link */
+a,
+button,
+video[controls] {
+  pointer-events: auto;
+}
+
+a > *,
+button > * {
+  pointer-events: none;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 18px;
+  min-height: 44px;
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   One Continuous Fixed Manuscript Grid Behind All Content (z-index: 1)
+   -------------------------------------------------------------------------- */
+.page-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   One Continuous Centred Red Thread Behind Content (z-index: 2)
+   -------------------------------------------------------------------------- */
+.thread-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.red-thread {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.red-thread__core {
+  stroke: var(--red);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.red-thread__glow {
+  stroke: var(--red);
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+
+.red-thread__tip {
+  transition: opacity 0.2s ease;
+}
+
+.red-thread__tip-dot {
+  fill: var(--red);
+}
+
+.red-thread__tip-halo {
+  fill: var(--red);
+  opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   Top-Right Navigation (KEPT AS IS)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: absolute;
+  top: clamp(20px, 3.6vh, 36px);
+  right: var(--gutter);
+  z-index: 30;
+}
+
+.site-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.site-nav__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  min-height: 44px;
+  padding: 0 16px;
+  background-color: rgba(0, 0, 0, 0.84);
+  border: 1px solid rgba(239, 236, 230, 0.45);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.site-nav__toggle:hover {
+  border-color: var(--ink);
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 26px);
+  list-style: none;
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 10px;
+  height: 1px;
+  background-color: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Monogram Card & Hero Section (Exact 58 × 103.89px box geometry)
+   -------------------------------------------------------------------------- */
+.title-card {
+  --hero-cell: 2.125rem; /* 34px square cell matching original Kanji em-box */
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.title-card__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Preserves the exact 58px × 103.89px outer box size (9px + 5.44px trailing em-space) */
+  padding: 14px 11px 14.44px 11px;
+  border: 1.5px solid var(--ink);
+  background-color: rgba(0, 0, 0, 0.86);
+}
+
+.title-card__kanji {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--hero-cell) * 0.16); /* 5.44px cell gap */
+  font-family: var(--font-jp);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.hero-glyph-cell {
+  width: var(--hero-cell);
+  height: var(--hero-cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--hero-cell) * 1.12); /* +12% optical mass */
+}
+
+.hero {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #000000;
+  background-image: url('../assets/hero/spider_lily_poster.jpg');
+  background-repeat: no-repeat;
+  background-position: 70% center;
+  background-size: cover;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #000000 0%,
+    rgba(0, 0, 0, 0.82) 22%,
+    rgba(0, 0, 0, 0.34) 38%,
+    rgba(0, 0, 0, 0) 50%
+  );
+}
+
+/* Fixed-attachment 0,0 grid on top of the hero video locks 1:1 with .page-grid */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-attachment: fixed;
+  background-position: 0 0;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 152px var(--gutter);
+}
+
+.hero__title-card {
+  position: absolute;
+  top: clamp(24px, 4vh, 40px);
+  left: var(--gutter);
+}
+
+.hero__identity {
+  width: fit-content;
+  max-width: 520px;
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.hero__tagline {
+  margin-top: 16px;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--dim);
+}
+
+.hero__meta {
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--dim);
+  opacity: 0.6;
+}
+
+.hero__scroll-cue {
+  position: absolute;
+  bottom: clamp(20px, 3.6vh, 36px);
+  left: var(--gutter);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 2px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  animation: gentleFadePulse 4.4s ease-in-out infinite;
+}
+
+.hero__scroll-cue:hover,
+.hero__scroll-cue:focus-visible {
+  color: var(--ink);
+  animation-play-state: paused;
+  opacity: 1;
+}
+
+@keyframes gentleFadePulse {
+  0%, 100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ==========================================================================
+   FOUR-BEAT PINNED CHAPTER SEQUENCE (z-index: 4 — ABOVE #thread-layer)
+   Transparent outer background lets .page-grid (z-index: 1) & #thread-layer
+   (z-index: 2) show through empty space while media/text/cards sit above.
+   ========================================================================== */
+
+.chapters-root {
+  position: relative;
+  width: 100%;
+}
+
+.chapter-seq {
+  position: relative;
+  width: 100%;
+}
+
+/* GSAP's .pin-spacer and every pinned stage / door / overlay layer must never
+   intercept clicks over adjacent details sections at any viewport size */
+.pin-spacer {
+  pointer-events: none !important;
+}
+
+.chapter-seq__pin,
+.chapter-details-stage,
+.details-media-slot,
+.film-stage,
+.film-stage__inner,
+.film-stage__frame,
+.film-placeholder,
+.film-stage__poster,
+.film-stage__video,
+.film-slides,
+.film-slide,
+.episode-hud,
+.shoji-stage,
+.shoji-door,
+.shoji-door__backing,
+.shoji-door__edge,
+.shoji-door__canvas,
+.shoji-card__inner,
+.shoji-card__lockup {
+  pointer-events: none !important;
+}
+
+.chapter-seq__pin {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.chapter-seq__pin.is-stage-inactive,
+.chapter-seq__pin.is-stage-inactive * {
+  visibility: hidden !important;
+}
+
+/* --------------------------------------------------------------------------
+   Layer 1: Beat 4 Settled Details Layout (Centred max-width 1100px 16:9)
+   -------------------------------------------------------------------------- */
+.chapter-details-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: max(clamp(44px, 6vh, 68px), calc((100vh - 920px) * 0.45)) var(--gutter) 0;
+  padding: max(clamp(44px, 6vh, 68px), calc((100svh - 920px) * 0.45)) var(--gutter) 0;
+  background-color: transparent;
+}
+
+.chapter-details {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 0 var(--gutter) clamp(112px, 14vh, 176px);
+}
+
+.chapter-details--has-gallery {
+  padding-bottom: clamp(44px, 5.5vh, 68px);
+}
+
+.chapter-details__track {
+  width: min(100%, min(1100px, calc((100vh - 285px) * 1.7778)));
+  width: min(100%, min(1100px, calc((100svh - 285px) * 1.7778)));
+  margin-inline: auto;
+}
+
+.details-media-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(239, 236, 230, 0.22);
+  background-color: #0D0D10;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Symmetric 2-column row split across 50% with >= 96px centre corridor on desktop */
+.chapter-details__info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 112px;
+  align-items: start;
+  will-change: transform, opacity;
+}
+
+.case-details-left {
+  justify-self: end;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.case-header__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.case-header__subtitle {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14px small */
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+
+.case-meta {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+
+.case-meta__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 84px;
+}
+
+.case-meta__label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variant-caps: all-small-caps;
+  color: var(--dim);
+}
+
+.case-meta__value {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.case-summary {
+  justify-self: start;
+  width: 100%;
+  max-width: 52ch;
+}
+
+.case-summary__tagline {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.375rem, 1.9vw, 1.6875rem);
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.case-summary__text {
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink);
+  opacity: 0.9;
+}
+
+.case-summary__ai-note {
+  margin-top: 16px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.case-summary__link {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(239, 236, 230, 0.35);
+  transition: border-color 0.24s ease;
+}
+
+.case-summary__watch {
+  appearance: none;
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.case-summary__arrow {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-summary__link:hover,
+.case-summary__link:focus-visible {
+  border-bottom-color: var(--ink);
+}
+
+.case-summary__link:hover .case-summary__arrow,
+.case-summary__link:focus-visible .case-summary__arrow {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Layer 2: Full-Bleed Episode Media -> Beat 4 Counter-Scaled FLIP
+   Opaque surface sits at z-index 4 (above #thread-layer at z-index 2), so
+   during Beat 3 the film naturally covers the Red Thread behind it.
+   -------------------------------------------------------------------------- */
+.film-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  background-color: #0D0D10;
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform, clip-path, opacity;
+  pointer-events: none;
+}
+
+.film-stage__inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.film-stage__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 1px solid rgba(239, 236, 230, 0.26);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.film-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(239, 236, 230, 0.045) 0%, rgba(13, 13, 16, 0) 68%),
+    #0D0D10;
+}
+
+.film-placeholder__label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  opacity: 0.65;
+}
+
+.film-stage__poster,
+.film-stage__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.film-stage__poster.is-loaded,
+.film-stage__video.is-loaded {
+  opacity: 1;
+}
+
+/* Slideshow mode (4s crossfade + 1 -> 1.06 Ken Burns zoom) */
+.film-slides {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.film-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out;
+  will-change: opacity, transform;
+}
+
+.film-slide.is-active {
+  opacity: 1;
+  animation: kenBurnsDrift 5.2s linear forwards;
+}
+
+.film-slide.was-active {
+  transform: scale(1.06);
+}
+
+.film-slide__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes kenBurnsDrift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Layer 3: Beat 3 Minimal Episode Overlay
+   -------------------------------------------------------------------------- */
+.episode-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.episode-hud__label {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+.episode-hud__label [lang='ja'] {
+  font-family: var(--font-jp);
+  font-weight: 500;
+}
+
+.episode-hud__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Layer 4: Beat 1 Title Card & Beat 2 Centred Shoji Split Doors
+   - Left door & right door split along left: 50%.
+   - Stacked glyph box sits >= 56px LEFT of 50%; CHAPTER + title sits >= 56px RIGHT.
+   -------------------------------------------------------------------------- */
+.shoji-stage {
+  --stage-w: 100vw;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.shoji-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.shoji-door--left {
+  left: 0;
+}
+
+.shoji-door--right {
+  left: 50%;
+}
+
+/* Opaque #000000 + paper-grain backing fades in right as Beat-2 split starts,
+   so before splitting the card sits transparently over .page-grid + #thread-layer
+   with zero seam and zero grid jump */
+.shoji-door__backing {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #000000;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.shoji-door__backing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--paper-noise);
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.038;
+}
+
+.shoji-door__backing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: 0 0;
+}
+
+/* 1px bone-coloured split edge revealed as the doors part along centre */
+.shoji-door__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  z-index: 3;
+  background-color: rgba(239, 236, 230, 0.58);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.shoji-door--left .shoji-door__edge {
+  right: 0;
+}
+
+.shoji-door--right .shoji-door__edge {
+  left: 0;
+}
+
+/* Full-stage canvas aligned to (0, 0) of the viewport so grid & lockup match */
+.shoji-door__canvas {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: var(--stage-w);
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.shoji-door--left .shoji-door__canvas {
+  left: 0;
+}
+
+.shoji-door--right .shoji-door__canvas {
+  left: calc(-0.5 * var(--stage-w));
+}
+
+.shoji-card__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-inline: 28px;
+}
+
+/* Symmetric 1fr | 1fr grid guarantees exact >= 56px gap on EACH side of 50% */
+.shoji-card__lockup {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 112px; /* 56px left of centre + 56px right of centre */
+  align-items: center;
+}
+
+.shoji-card__left-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Intact 1.5px bone border fades in whole BEFORE characters ink-wipe.
+   Each Latin/numeral glyph sits inside a fixed square cell matching the exact
+   115.2px × 115.2px (1440×900) CJK cell size, scaled up 12% for optical weight. */
+.shoji-card__box {
+  --chapter-cell: clamp(72px, min(8.4vw, 12.8svh), 120px);
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 2.2vw, 30px) clamp(15px, 1.7vw, 24px) clamp(14px, 1.6vw, 22px);
+  border: 1.5px solid var(--ink);
+  background-color: #000000;
+  will-change: opacity;
+}
+
+.shoji-card__kanji {
+  font-family: var(--font-jp);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--chapter-cell) * 0.1);
+}
+
+.kanji-char {
+  width: var(--chapter-cell);
+  height: var(--chapter-cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--chapter-cell) * 1.12); /* +12% optical mass */
+  will-change: clip-path;
+}
+
+.glyph-ink {
+  display: block;
+  line-height: 1;
+}
+
+.shoji-card__copy {
+  justify-self: start;
+  max-width: 620px;
+  will-change: transform, opacity;
+}
+
+.shoji-card__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.shoji-card__title {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(56px, 7.2vw, 112px);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Optional Post-Pin Gallery Row (Renders above the centred Red Thread)
+   -------------------------------------------------------------------------- */
+.chapter-gallery {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 8px var(--gutter) clamp(128px, 16vh, 196px);
+}
+
+.chapter-gallery__grid {
+  max-width: 1100px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: start;
+}
+
+.chapter-gallery__item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  appearance: none;
+  background-color: #000000;
+  border: 1px solid rgba(239, 236, 230, 0.16);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color 0.22s ease;
+}
+
+.chapter-gallery__item:first-child,
+.chapter-gallery__item--wide {
+  grid-column: 1 / -1;
+}
+
+.chapter-gallery__item:hover,
+.chapter-gallery__item:focus-visible {
+  border-color: rgba(239, 236, 230, 0.48);
+}
+
+.chapter-gallery__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.chapter-gallery__img.is-loaded {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Full-Screen Gallery Image Lightbox
+   -------------------------------------------------------------------------- */
+.lightbox[hidden] {
+  display: none !important;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(56px, 7vh, 76px) clamp(64px, 6.5vw, 104px);
+  background-color: rgba(0, 0, 0, 0.96);
+  overscroll-behavior: contain;
+  pointer-events: auto;
+}
+
+.lightbox__stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid rgba(239, 236, 230, 0.18);
+  background-color: #000000;
+  user-select: none;
+}
+
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  appearance: none;
+  background-color: rgba(0, 0, 0, 0.82);
+  border: 1px solid rgba(239, 236, 230, 0.32);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lightbox__close {
+  top: clamp(14px, 2.4vh, 28px);
+  right: clamp(16px, 3vw, 36px);
+  font-size: 1.375rem;
+}
+
+.lightbox__nav--prev {
+  left: clamp(12px, 2.2vw, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__nav--next {
+  right: clamp(12px, 2.2vw, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__close:hover,
+.lightbox__close:focus-visible,
+.lightbox__nav:hover,
+.lightbox__nav:focus-visible {
+  border-color: var(--ink);
+  background-color: #000000;
+}
+
+/* --------------------------------------------------------------------------
+   Full-Screen Black Film Overlay (media.full with native controls & sound)
+   -------------------------------------------------------------------------- */
+.film-modal[hidden] {
+  display: none !important;
+}
+
+.film-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(56px, 7vh, 80px) clamp(16px, 4vw, 64px) clamp(24px, 4vh, 48px);
+  background-color: #000000;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+}
+
+.film-modal__close {
+  position: absolute;
+  top: clamp(14px, 2.4vh, 28px);
+  right: clamp(16px, 3vw, 36px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  appearance: none;
+  background-color: transparent;
+  border: 1px solid rgba(239, 236, 230, 0.32);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.film-modal__close:hover,
+.film-modal__close:focus-visible {
+  border-color: var(--ink);
+}
+
+.film-modal__stage {
+  width: 100%;
+  height: 100%;
+  max-width: 1440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.film-modal__video {
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000000;
+}
+
+/* ==========================================================================
+   LAB, ABOUT, CONTACT & FOOTER
+   Outer containers are transparent so .page-grid (z-index 1) and the centred
+   Red Thread (z-index 2) show through empty space; cards, media & text blocks
+   sit at z-index 4 with opaque #000000 / #08080A backing above the thread.
+   ========================================================================== */
+
+.media-placeholder {
+  position: relative;
+  width: 100%;
+  border: 1px dashed rgba(239, 236, 230, 0.22);
+  background-color: #08080A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.media-placeholder--4x5 {
+  aspect-ratio: 4 / 5;
+}
+
+.media-placeholder__label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  opacity: 0.72;
+}
+
+.spine-content {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-header {
+  position: relative;
+  z-index: 4;
+  width: fit-content;
+  max-width: 780px;
+}
+
+.section-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.section-eyebrow [lang='ja'] {
+  font-family: var(--font-jp);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.section-title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(44px, 4.4vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.section-title--64 {
+  font-size: clamp(46px, 4.6vw, 64px);
+}
+
+/* Lab Section — Side Stories */
+.lab-section {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(120px, 16vh, 192px);
+}
+
+.lab-grid {
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(48px, 5.5vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 2.8vw, 36px);
+}
+
+.lab-tile {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lab-tile__caption {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.lab-tile__index {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+
+.lab-tile__name {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* About Section — Symmetric 2-column split across the 50% thread */
+.about-section {
+  position: relative;
+  width: 100%;
+  padding-block: clamp(120px, 16vh, 192px);
+}
+
+.about-grid {
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(44px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 112px;
+  row-gap: 40px;
+  align-items: start;
+}
+
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 56ch;
+}
+
+.about-bio__text {
+  font-family: var(--font-sans);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ink);
+  opacity: 0.88;
+}
+
+.about-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 28px;
+}
+
+.skill-group__label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.skill-group__list {
+  margin-top: 12px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-group__list li {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Contact Section — Thread stops 24px above "Epilogue", resumes 24px below
+   the headline, and ends at the top edge of .contact__cta */
+.contact {
+  position: relative;
+  width: 100%;
+  min-height: 82vh;
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(148px, 22vh, 230px) var(--gutter) clamp(176px, 26vh, 270px);
+  text-align: center;
+}
+
+.contact__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1120px;
+}
+
+.site-footer {
+  background-color: #000000;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-attachment: fixed;
+  background-position: 0 0;
+}
+
+.contact__copy {
+  position: relative;
+  z-index: 4;
+}
+
+.contact__title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(48px, 6.4vw, 96px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* The ONLY solid red button on the entire site */
+.contact__cta {
+  position: relative;
+  z-index: 4;
+  margin-top: 96px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  min-width: 188px;
+  padding: 14px 36px;
+  background-color: var(--red);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 0.22s ease, box-shadow 0.25s ease;
+}
+
+.contact__cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(225, 18, 31, 0.42);
+}
+
+.contact__cta:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  box-shadow: 0 0 28px rgba(225, 18, 31, 0.42);
+}
+
+/* Footer */
+.site-footer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  background-color: #000000;
+  padding: 24px var(--gutter) 36px;
+}
+
+.site-footer__inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem; /* 13px */
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.site-footer__top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  transition: color 0.2s ease;
+}
+
+.site-footer__top:hover,
+.site-footer__top:focus-visible {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Tablet Breakpoint (720px – 1023px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) and (min-width: 720px) {
+  :root {
+    --gutter: 48px;
+  }
+
+  .hero__media {
+    background-position: 78% center;
+  }
+
+  .hero__video {
+    object-position: 78% center;
+  }
+
+  .hero__scrim {
+    background: linear-gradient(
+      90deg,
+      #000000 0%,
+      rgba(0, 0, 0, 0.88) 28%,
+      rgba(0, 0, 0, 0.45) 46%,
+      rgba(0, 0, 0, 0) 60%
+    );
+  }
+
+  .shoji-card__lockup {
+    column-gap: 104px; /* 52px on each side of centre (>= 48px) */
+  }
+
+  .shoji-card__title {
+    font-size: clamp(44px, 6.4vw, 72px);
+  }
+
+  .chapter-details__info {
+    column-gap: 96px;
+  }
+
+  .lab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    column-gap: 96px;
+  }
+
+  .about-skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Episode Video (< 768px): full frame visible, centred on pure black
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .film-stage {
+    background-color: #000000;
+  }
+
+  .film-stage__poster,
+  .film-stage__video {
+    object-fit: contain;
+    object-position: center center;
+    background-color: #000000;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Breakpoint (Below 720px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 719px) {
+  :root {
+    --gutter: 24px;
+  }
+
+  .site-header {
+    top: 20px;
+    right: 20px;
+  }
+
+  .site-nav__toggle {
+    display: inline-flex;
+  }
+
+  .site-nav__list {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    min-width: 188px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.96);
+    border: 1px solid rgba(239, 236, 230, 0.24);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+
+  .site-nav__list:not([data-open='true']) .site-nav__link {
+    pointer-events: none;
+  }
+
+  .site-nav__list[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .site-nav__link {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+  }
+
+  .site-nav__link::after {
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+  }
+
+  .hero__media {
+    background-position: 80% center;
+  }
+
+  .hero__video {
+    object-position: 80% center;
+  }
+
+  .hero__scrim {
+    background: linear-gradient(
+      0deg,
+      #000000 0%,
+      rgba(0, 0, 0, 0.94) 24%,
+      rgba(0, 0, 0, 0.68) 44%,
+      rgba(0, 0, 0, 0.14) 68%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+  }
+
+  .hero__title-card {
+    --hero-cell: 1.75rem; /* 28px mobile cell */
+    top: 20px;
+    left: var(--gutter);
+  }
+
+  .hero__title-card .title-card__box {
+    padding: 11px 9px 11.48px 9px;
+  }
+
+  .hero__inner {
+    align-items: flex-end;
+    padding: 140px 36px 78px var(--gutter);
+  }
+
+  .hero__tagline {
+    margin-top: 12px;
+    font-size: 1.0625rem;
+  }
+
+  .hero__scroll-cue {
+    bottom: 18px;
+    left: var(--gutter);
+  }
+
+  /* Mobile Title Card: preserve >= 48px clear gap on EACH side of centre (96px column-gap) */
+  .shoji-card__inner {
+    padding-inline: 14px;
+  }
+
+  .shoji-card__lockup {
+    column-gap: 96px; /* Exact 48px clear left of 50% + 48px clear right of 50% */
+  }
+
+  .shoji-card__box {
+    --chapter-cell: 46px;
+    padding: 12px 9px 10px 9px;
+  }
+
+  .shoji-card__title {
+    font-size: clamp(28px, 8vw, 40px);
+  }
+
+  .episode-hud__label {
+    top: 20px;
+    left: 20px;
+  }
+
+  .chapter-details-stage {
+    padding: clamp(52px, 7vh, 68px) var(--gutter) 0;
+  }
+
+  .chapter-details__track {
+    width: 100%;
+  }
+
+  .chapter-details__info {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .chapter-gallery__grid,
+  .lab-grid,
+  .about-grid,
+  .about-skills {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .chapter-gallery__grid {
+    gap: 18px;
+  }
+
+  .lightbox {
+    padding: 64px 16px 76px;
+  }
+
+  .lightbox__nav--prev,
+  .lightbox__nav--next {
+    top: auto;
+    bottom: 18px;
+    transform: none;
+  }
+
+  .lightbox__nav--prev {
+    left: calc(50% - 54px);
+  }
+
+  .lightbox__nav--next {
+    right: calc(50% - 54px);
+  }
+
+  /* On mobile single-column stack, back centred/spanning text blocks with
+     opaque #000000 + fixed grid so the thread passes behind text seamlessly */
+  .section-header,
+  .case-details-left,
+  .case-summary,
+  .about-bio,
+  .about-skills,
+  .lab-tile__caption {
+    max-width: 100%;
+    padding: 8px 10px;
+    background-color: #000000;
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    background-attachment: fixed;
+    background-position: 0 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Preference
+   No pinning, no Shoji split: stacks Title Card -> 16:9 Media -> Details
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero__video {
+    opacity: 0;
+  }
+
+  .hero__scroll-cue {
+    animation: none;
+    opacity: 0.8;
+  }
+
+  .chapter-seq__pin {
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shoji-stage {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 100%;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .shoji-door--right,
+  .shoji-door__edge,
+  .episode-hud {
+    display: none !important;
+  }
+
+  .shoji-door--left {
+    position: relative;
+    width: 100%;
+    background-color: transparent;
+    overflow: visible;
+  }
+
+  .shoji-door--left::before,
+  .shoji-door--left .shoji-door__grid {
+    display: none;
+  }
+
+  .shoji-door--left .shoji-door__canvas {
+    position: relative;
+    left: 0;
+    width: 100%;
+    padding-block: 88px;
+  }
+
+  .shoji-card__box {
+    opacity: 1 !important;
+  }
+
+  .kanji-char {
+    clip-path: none !important;
+  }
+
+  .shoji-card__copy {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .chapter-details-stage {
+    order: 2;
+    height: auto;
+    padding-block: 48px 28px;
+  }
+
+  .chapter-details {
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    padding-bottom: 72px;
+  }
+
+  .details-media-slot {
+    opacity: 1 !important;
+  }
+
+  .details-media-slot .film-stage {
+    position: absolute;
+    inset: 0;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .film-stage__video {
+    display: none !important;
+  }
+
+  .film-slide.is-active {
+    animation: none !important;
+  }
+
+  .chapter-details__info {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .site-nav__link::after,
+  .site-nav__list,
+  .case-summary__link,
+  .case-summary__arrow,
+  .contact__cta {
+    transition: none;
+  }
+}

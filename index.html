@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Narayanan D — Motion, 3D and the stories between them. Master of Design at Monash University, Melbourne.">
+  <meta name="theme-color" content="#000000">
+  <title>Narayanan D — Motion, 3D &amp; Story</title>
+
+  <!-- Flag JS availability immediately so reduced-motion / no-JS fallbacks stay clean -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Preload first frame poster for fast Largest Contentful Paint -->
+  <link rel="preload" as="image" href="assets/hero/spider_lily_poster.jpg" fetchpriority="high">
+
+  <!-- Google Fonts: Cormorant Garamond 500 (upright + italic), Shippori Mincho 500/800, Inter Tight 400/500 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Inter+Tight:wght@400;500&amp;family=Shippori+Mincho:wght@500;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet (relative path for GitHub Pages compatibility) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Keyboard skip link -->
+  <a class="skip-link" href="#chapter-01">Skip to selected work</a>
+
+  <!-- =====================================================================
+       CONTINUOUS FIXED MANUSCRIPT GRID (56px squares across entire site)
+       ===================================================================== -->
+  <div class="page-grid" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       ONE CONTINUOUS RED THREAD (Centred at left: 50%, behind content)
+       Starts at the top of Chapter 01 and stops at the top of "Get in touch".
+       ===================================================================== -->
+  <div class="thread-layer" id="thread-layer" aria-hidden="true">
+    <svg id="red-thread-svg" class="red-thread" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Soft crimson glow filter for the thread -->
+        <filter id="thread-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1440" height="5000">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur" />
+        </filter>
+
+        <!-- Compact glow filter for the travelling drawing tip -->
+        <filter id="tip-glow" x="-300%" y="-300%" width="700%" height="700%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="4" />
+        </filter>
+
+        <!-- Scroll-reveal SVG mask controlled via stroke-dasharray / stroke-dashoffset -->
+        <mask id="thread-reveal-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="5000">
+          <path id="thread-mask-path" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        </mask>
+      </defs>
+
+      <!-- Masked thread group: blurred halo beneath crisp 2.5px vector core -->
+      <g mask="url(#thread-reveal-mask)">
+        <path id="thread-glow-path" class="red-thread__glow" fill="none" filter="url(#thread-glow)" />
+        <path id="thread-core-path" class="red-thread__core" fill="none" />
+      </g>
+
+      <!-- Glowing red dot travelling at the drawing tip -->
+      <g id="thread-tip" class="red-thread__tip" opacity="0">
+        <circle class="red-thread__tip-halo" r="7" filter="url(#tip-glow)" />
+        <circle class="red-thread__tip-dot" r="3.5" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       TOP NAVIGATION (Fixed / overlaid at top-right of hero)
+       ===================================================================== -->
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <button
+        class="site-nav__toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="site-nav__toggle-label">Menu</span>
+      </button>
+
+      <ul class="site-nav__list" id="nav-menu">
+        <li><a class="site-nav__link" href="#chapter-01">Work</a></li>
+        <li><a class="site-nav__link" href="#lab">Lab</a></li>
+        <li><a class="site-nav__link" href="#about">About</a></li>
+        <li><a class="site-nav__link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================
+         HERO — Full viewport (100svh) — KEPT EXACTLY AS IS
+         Red spider lily video on right, literary noir typography on left
+         =================================================================== -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <!-- 1. Full-bleed background video (WebM first, MP4 fallback) -->
+      <div class="hero__media" role="img" aria-label="Crimson spider lily blooming on a pure black background">
+        <video
+          class="hero__video"
+          id="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/hero/spider_lily_poster.jpg"
+          width="1920"
+          height="1080"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <source src="assets/hero/spider_lily_loop.webm" type="video/webm">
+          <source src="assets/hero/spider_lily_loop.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- 7. Readability gradient under text only (left-to-right on desktop, stronger bottom gradient on mobile) -->
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <!-- 2. 56px manuscript-paper grid overlay on top of the video -->
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <!-- Hero foreground layout -->
+      <div class="hero__inner">
+        <!-- 3. Top-left monogram card: N / D -->
+        <div class="title-card hero__title-card">
+          <div class="title-card__box" role="img" aria-label="Narayanan D">
+            <span class="title-card__kanji" aria-hidden="true">
+              <span class="hero-glyph-cell"><span class="glyph-ink">N</span></span>
+              <span class="hero-glyph-cell"><span class="glyph-ink">D</span></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 4. Name block: vertically centred on desktop, lower third on mobile -->
+        <div class="hero__identity">
+          <h1 class="hero__name">Narayanan D</h1>
+          <p class="hero__tagline">Motion, 3D and the stories between them.</p>
+          <p class="hero__meta">Master of Design · Monash University · Melbourne</p>
+        </div>
+
+        <!-- 6. Bottom-left scroll cue -->
+        <a class="hero__scroll-cue" href="#chapter-01">
+          <span>Scroll · Chapter 01</span>
+          <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SELECTED WORK — Rendered dynamically from /js/projects.js
+         Each chapter is a 4-beat pinned sequence:
+           Beat 1 (0–25%)  : Title card (ink wipe Kanji + 24px title rise)
+           Beat 2 (25–45%) : Centre red-thread slice + Shoji split doors
+           Beat 3 (45–85%) : Full-bleed film / Ken Burns slides + 2px progress
+           Beat 4 (85–100%): Smooth FLIP settle into 16:9 details + spine knot
+         =================================================================== -->
+    <div id="chapters-root" class="chapters-root"></div>
+
+    <!-- ===================================================================
+         LAB — Side Stories (3-column 4:5 tile grid)
+         =================================================================== -->
+    <section class="lab-section" id="lab" aria-labelledby="title-lab">
+      <div class="spine-content">
+        <header class="section-header">
+          <p class="section-eyebrow">Side Stories</p>
+          <h2 class="section-title section-title--64" id="title-lab">Side Stories</h2>
+        </header>
+
+        <div class="lab-grid">
+          <figure class="lab-tile">
+            <div class="media-placeholder media-placeholder--4x5" role="img" aria-label="Lab study 01 placeholder">
+              <span class="media-placeholder__label">[4 : 5 Study · 01]</span>
+            </div>
+            <figcaption class="lab-tile__caption">
+              <span class="lab-tile__index">01</span>
+              <span class="lab-tile__name">[Study title]</span>
+            </figcaption>
+          </figure>
+
+          <figure class="lab-tile">
+            <div class="media-placeholder media-placeholder--4x5" role="img" aria-label="Lab study 02 placeholder">
+              <span class="media-placeholder__label">[4 : 5 Study · 02]</span>
+            </div>
+            <figcaption class="lab-tile__caption">
+              <span class="lab-tile__index">02</span>
+              <span class="lab-tile__name">[Study title]</span>
+            </figcaption>
+          </figure>
+
+          <figure class="lab-tile">
+            <div class="media-placeholder media-placeholder--4x5" role="img" aria-label="Lab study 03 placeholder">
+              <span class="media-placeholder__label">[4 : 5 Study · 03]</span>
+            </div>
+            <figcaption class="lab-tile__caption">
+              <span class="lab-tile__index">03</span>
+              <span class="lab-tile__name">[Study title]</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT — Two columns: left 18px bio, right grouped skills
+         =================================================================== -->
+    <section class="about-section" id="about" aria-labelledby="title-about">
+      <div class="spine-content">
+        <header class="section-header">
+          <p class="section-eyebrow">About</p>
+          <h2 class="section-title" id="title-about">About</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-bio">
+            <p class="about-bio__text">[Short bio]</p>
+          </div>
+
+          <div class="about-skills" aria-label="Skills and disciplines">
+            <div class="skill-group">
+              <h3 class="skill-group__label">[Discipline 01]</h3>
+              <ul class="skill-group__list">
+                <li>[Skill / tool]</li>
+                <li>[Skill / tool]</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <h3 class="skill-group__label">[Discipline 02]</h3>
+              <ul class="skill-group__list">
+                <li>[Skill / tool]</li>
+                <li>[Skill / tool]</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT — Final destination of the Red Thread
+         Centred headline + single solid red button below.
+         =================================================================== -->
+    <section class="contact" id="contact" aria-labelledby="title-contact">
+      <div class="contact__inner">
+        <div class="contact__copy" id="contact-copy">
+          <p class="section-eyebrow" id="contact-eyebrow">Epilogue</p>
+          <h2 class="contact__title" id="title-contact">The thread ends with you.</h2>
+        </div>
+
+        <!-- Update href with your email address -->
+        <a
+          class="contact__cta"
+          href="mailto:hello@example.com"
+          data-thread-anchor="end"
+        >
+          Get in touch
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© Narayanan D · Melbourne</span>
+      <a class="site-footer__top" href="#hero">Back to Prologue ↑</a>
+    </div>
+  </footer>
+
+  <!-- Full-screen black overlay for full sequences with native controls and sound -->
+  <div class="film-modal" id="film-modal" role="dialog" aria-modal="true" aria-label="Full sequence" hidden>
+    <button type="button" class="film-modal__close" id="film-modal-close" aria-label="Close">×</button>
+    <div class="film-modal__stage" id="film-modal-stage">
+      <video class="film-modal__video" id="film-modal-video" controls playsinline></video>
+    </div>
+  </div>
+
+  <!-- Full-screen image lightbox for project galleries -->
+  <div class="lightbox" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Gallery image viewer" hidden>
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">←</button>
+    <div class="lightbox__stage" id="lightbox-stage">
+      <img class="lightbox__img" id="lightbox-img" alt="">
+    </div>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">→</button>
+  </div>
+
+  <!-- GSAP + ScrollTrigger (exact pinned versions from cdnjs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Portfolio configuration + controller (ES module, deferred automatically) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
